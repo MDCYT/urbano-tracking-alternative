@@ -10,7 +10,7 @@ export const trackPackages = async (trackingIds: string): Promise<TrackingRespon
     },
     body: JSON.stringify({
       guia_barra: trackingIds,
-      flag_seller: 0
+      flag_seller: 1
     })
   });
 

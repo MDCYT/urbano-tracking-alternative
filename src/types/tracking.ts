@@ -43,6 +43,7 @@ export interface PackageData {
   novedades: string;
   seller: string;
   contrato: string;
+  desc_shi_estado?: string;
   id_piezas?: string;
   guia_contenido?: string;
   puntoUrbano?: UrbanPoint[];
