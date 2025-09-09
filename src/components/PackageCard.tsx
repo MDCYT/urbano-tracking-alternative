@@ -29,6 +29,15 @@ export const PackageCard: React.FC<PackageCardProps> = ({ packageData }) => {
     return !isNaN(lat) && !isNaN(lng) && lat !== 0 && lng !== 0;
   };
 
+  const getPackageContents = () => {
+    if (!packageData.id_piezas) return [];
+    const parts = packageData.id_piezas.split('<br>').find((p) => p.trim().startsWith('-'));
+    if (!parts) return [];
+    return parts.replace(/^-/,'').split(',').map((item) => item.trim()).filter(Boolean);
+  };
+
+  const urbanPoint = packageData.puntoUrbano && packageData.puntoUrbano.length > 0 ? packageData.puntoUrbano[0] : null;
+
   return (
     <div className="bg-white rounded-2xl shadow-lg overflow-hidden mb-8">
       {/* Header */}
@@ -127,15 +136,50 @@ export const PackageCard: React.FC<PackageCardProps> = ({ packageData }) => {
         {/* Package Details */}
         <PackageDetails pieces={packageData.piezas} />
 
+        {/* Package Contents */}
+        {getPackageContents().length > 0 && (
+          <div className="mb-8">
+            <h3 className="text-lg font-semibold text-gray-800 mb-4">Contenido del Paquete</h3>
+            <ul className="list-disc list-inside space-y-1 text-gray-700">
+              {getPackageContents().map((item, idx) => (
+                <li key={idx}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         {/* Map */}
         {hasValidCoordinates() && (
           <div className="mb-8">
             <h3 className="text-lg font-semibold text-gray-800 mb-4">Ubicación</h3>
-            <PackageMap 
-              latitude={parseFloat(packageData.dir_px)} 
+            <PackageMap
+              latitude={parseFloat(packageData.dir_px)}
               longitude={parseFloat(packageData.dir_py)}
               address={packageData.direccion}
             />
+          </div>
+        )}
+
+        {/* Urban Point */}
+        {urbanPoint && (
+          <div className="mb-8">
+            <h3 className="text-lg font-semibold text-gray-800 mb-4">Punto Urbano</h3>
+            <p className="text-gray-600 mb-2">
+              {urbanPoint.prov_descri} - {urbanPoint.dir_calle}
+            </p>
+            <PackageMap
+              latitude={parseFloat(urbanPoint.x)}
+              longitude={parseFloat(urbanPoint.y)}
+              address={urbanPoint.dir_calle}
+            />
+            <a
+              href={`https://www.google.com/maps/dir/?api=1&destination=${urbanPoint.x},${urbanPoint.y}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-block bg-blue-600 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-700"
+            >
+              Cómo llegar
+            </a>
           </div>
         )}
 
