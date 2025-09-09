@@ -16,7 +16,7 @@ export const PackageDetails: React.FC<PackageDetailsProps> = ({ pieces }) => {
       <h3 className="text-lg font-semibold text-gray-800 mb-4">Detalles del Paquete</h3>
       
       <div className="space-y-4">
-        {pieces.map((piece, index) => (
+        {pieces.map((piece) => (
           <div key={piece.pza_numero} className="border border-gray-200 rounded-lg p-4">
             <div className="flex items-center mb-3">
               <Package className="w-5 h-5 mr-2 text-blue-600" />

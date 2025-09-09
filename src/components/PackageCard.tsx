@@ -148,10 +148,12 @@ export const PackageCard: React.FC<PackageCardProps> = ({ packageData }) => {
         )}
 
         {/* Timeline */}
-        <div>
-          <h3 className="text-lg font-semibold text-gray-800 mb-4">Historial de Movimientos</h3>
-          <MovementTimeline movements={packageData.movimientos} />
-        </div>
+        {packageData.movimientos && packageData.movimientos.length > 0 && (
+          <div>
+            <h3 className="text-lg font-semibold text-gray-800 mb-4">Historial de Movimientos</h3>
+            <MovementTimeline movements={packageData.movimientos} />
+          </div>
+        )}
       </div>
     </div>
   );
