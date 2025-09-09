@@ -50,8 +50,13 @@ export const PackageCard: React.FC<PackageCardProps> = ({ packageData }) => {
               <p className="text-blue-100">Código de seguimiento: {packageData.rastreo}</p>
             </div>
           </div>
-          <div className={`px-4 py-2 rounded-full border font-medium ${getStatusColor(packageData.estado)}`}>
-            {packageData.estado}
+          <div className="flex flex-col items-end">
+            <div className={`px-4 py-2 rounded-full border font-medium ${getStatusColor(packageData.estado)}`}>
+              {packageData.estado}
+            </div>
+            {packageData.desc_shi_estado && (
+              <span className="mt-1 text-xs text-blue-100">{packageData.desc_shi_estado}</span>
+            )}
           </div>
         </div>
         
@@ -118,6 +123,7 @@ export const PackageCard: React.FC<PackageCardProps> = ({ packageData }) => {
               <p>Servicio: {packageData.servicio}</p>
               <p>Remitente: {packageData.remite}</p>
               {packageData.seller && <p>Vendedor: {packageData.seller}</p>}
+              {packageData.contrato && <p>Contrato: {packageData.contrato}</p>}
             </div>
           </div>
         </div>

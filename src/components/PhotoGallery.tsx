@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Photo } from '../types/tracking';
-import { X, ZoomIn, Calendar, MapPin } from 'lucide-react';
+import { X, ZoomIn, Calendar, MapPin, Download } from 'lucide-react';
 
 interface PhotoGalleryProps {
   photos: Photo[];
@@ -21,12 +21,15 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ photos }) => {
             <img
               src={photo.img_path}
               alt={`Foto ${index + 1}`}
-              className="w-full h-32 object-cover rounded-lg cursor-pointer transition-transform group-hover:scale-105"
-              onClick={() => setSelectedPhoto(photo)}
+              className="w-full h-32 object-cover rounded-lg transition-transform group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all rounded-lg flex items-center justify-center">
+            <button
+              type="button"
+              onClick={() => setSelectedPhoto(photo)}
+              className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all rounded-lg flex items-center justify-center cursor-pointer"
+            >
               <ZoomIn className="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
-            </div>
+            </button>
             <div className="absolute bottom-2 left-2 bg-black bg-opacity-70 text-white text-xs px-2 py-1 rounded">
               {new Date(photo.img_fecha_hora).toLocaleDateString('es-ES')}
             </div>
@@ -36,21 +39,31 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ photos }) => {
 
       {/* Modal for enlarged photo */}
       {selectedPhoto && (
-        <div 
-          className="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 p-4"
+        <div
+          className="fixed inset-0 bg-black bg-opacity-90 backdrop-blur-sm flex items-center justify-center z-50 p-4"
           onClick={() => setSelectedPhoto(null)}
         >
           <div className="relative max-w-4xl max-h-full">
-            <button
-              onClick={() => setSelectedPhoto(null)}
-              className="absolute -top-12 right-0 text-white hover:text-gray-300 transition-colors z-10"
-            >
-              <X className="w-8 h-8" />
-            </button>
+            <div className="absolute top-4 right-4 flex space-x-4 z-10">
+              <a
+                href={selectedPhoto.img_path}
+                download
+                className="text-white hover:text-gray-300 transition-colors"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <Download className="w-8 h-8" />
+              </a>
+              <button
+                onClick={() => setSelectedPhoto(null)}
+                className="text-white hover:text-gray-300 transition-colors"
+              >
+                <X className="w-8 h-8" />
+              </button>
+            </div>
             <img
               src={selectedPhoto.img_path}
               alt="Foto ampliada"
-              className="max-w-full max-h-full object-contain rounded-lg cursor-zoom-out"
+              className="max-w-full max-h-full object-contain rounded-lg"
               onClick={(e) => e.stopPropagation()}
             />
             <div className="absolute bottom-4 left-4 bg-black bg-opacity-80 text-white px-4 py-3 rounded-lg max-w-sm">
