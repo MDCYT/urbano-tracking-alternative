@@ -40,7 +40,7 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({ photos }) => {
       {/* Modal for enlarged photo */}
       {selectedPhoto && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-90 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+          className="fixed inset-0 bg-black bg-opacity-90 backdrop-blur-sm flex items-center justify-center z-[1000] p-4"
           onClick={() => setSelectedPhoto(null)}
         >
           <div className="relative max-w-4xl max-h-full">
