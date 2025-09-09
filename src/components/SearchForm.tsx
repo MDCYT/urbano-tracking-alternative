@@ -29,7 +29,7 @@ export const SearchForm: React.FC<SearchFormProps> = ({ onSearch, isLoading }) =
             type="text"
             value={trackingIds}
             onChange={(e) => setTrackingIds(e.target.value)}
-            placeholder="Ingresa uno o varios códigos de seguimiento separados por comas (ej: WYB363944701,WYB361625439)"
+            placeholder="Ingresa uno o varios códigos de seguimiento separados por comas"
             className="w-full px-6 py-4 pr-16 text-lg border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:outline-none transition-colors"
             disabled={isLoading}
           />
