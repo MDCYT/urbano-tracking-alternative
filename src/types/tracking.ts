@@ -9,6 +9,8 @@ export interface TrackingResponse {
 export interface PackageData {
   sql_error: string;
   msg_error: string;
+  error_sql?: number;
+  guia_barra?: string;
   guia_texto: string;
   fecha_ss: string;
   rastreo: string;

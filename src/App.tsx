@@ -18,9 +18,10 @@ function App() {
 
     try {
       const data = await trackPackages(trackingIds);
-      
+
       if (data.success) {
-        setTrackingData(data);
+        const validPackages = data.data.filter((pkg) => pkg.error_sql !== -1);
+        setTrackingData({ ...data, data: validPackages });
       } else {
         setError(data.message || 'No se pudo obtener la información del paquete');
       }
