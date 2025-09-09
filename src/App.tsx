@@ -34,14 +34,28 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
-      <div className="container mx-auto px-4 py-8">
+    <div className="min-h-screen flex flex-col bg-gray-50">
+      <header className="bg-white shadow">
+        <div className="container mx-auto px-4 py-4 flex justify-between items-center">
+          <h1 className="text-2xl font-bold text-blue-700">Urbano Tracking</h1>
+          <a
+            href="https://mdcdev.me"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-gray-500 hover:text-blue-700"
+          >
+            Creado por MDC
+          </a>
+        </div>
+      </header>
+
+      <main className="container mx-auto px-4 py-8 flex-grow">
         <SearchForm onSearch={handleSearch} isLoading={isLoading} />
-        
+
         {isLoading && <LoadingSpinner />}
-        
+
         {error && <ErrorMessage error={error} />}
-        
+
         {trackingData && trackingData.data && (
           <div className="space-y-8">
             {trackingData.data.length === 0 ? (
@@ -55,7 +69,13 @@ function App() {
             )}
           </div>
         )}
-      </div>
+      </main>
+
+      <footer className="bg-gray-100 text-center text-xs text-gray-500 py-4">
+        <p>
+          Este sitio no es oficial de Urbano y no almacena tu información.
+        </p>
+      </footer>
     </div>
   );
 }

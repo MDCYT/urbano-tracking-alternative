@@ -43,6 +43,9 @@ export interface PackageData {
   novedades: string;
   seller: string;
   contrato: string;
+  id_piezas?: string;
+  guia_contenido?: string;
+  puntoUrbano?: UrbanPoint[];
   recibe_pedido: string;
   recibe_documento: string;
   recibe_direccion: string;
@@ -54,6 +57,18 @@ export interface PackageData {
   movimientos: Movement[];
   fotos: Photo[];
   nro_piezas: number;
+}
+
+export interface UrbanPoint {
+  prov_codigo: string;
+  x: string;
+  y: string;
+  prov_descri: string;
+  dir_calle: string;
+  ciudad: string;
+  departamento: string;
+  provincia: string;
+  distrito: string;
 }
 
 export interface Piece {
